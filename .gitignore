@@ -12,6 +12,7 @@ __pycache__/
 !presentations/**/*.pdf
 
 # LARGE DATA FILES
+/xls
 *.csv
 *.csv#
 # ... except stats file
