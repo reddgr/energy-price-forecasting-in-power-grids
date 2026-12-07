@@ -148,7 +148,7 @@ def download_station_data(
         duplicates_removed = initial_count - len(all_data)
         if duplicates_removed > 0:
             print(f"\nRemoved {duplicates_removed} duplicate records")
-        print(f"\n{station_id} - Saved {len(all_data)} records")
+        print(f"{station_id} - Saved {len(all_data)} records\n")
 
     return all_data.reset_index(drop=True)
 
