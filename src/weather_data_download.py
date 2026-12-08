@@ -270,6 +270,7 @@ class WeatherDataDownloader:
         end_date: str,
         max_downloads: Optional[int] = None,
         exceptions: Optional[List[str]] = None,
+        coverage_threshold: float = 0.8,
     ):
         """Integrates the regular update logic from notebook last cell. Uses list of
         location IDs (no dataframe). Shares code with other methods via self. Performs
@@ -298,7 +299,7 @@ class WeatherDataDownloader:
                     in_range_mask = (date_col >= pd.to_datetime(start_date)) & (date_col <= pd.to_datetime(end_date))
                     num_records = len(df_existing[in_range_mask].drop_duplicates(subset=["fecha"]))
                     total_days = (pd.to_datetime(end_date) - pd.to_datetime(start_date)).days + 1
-                    threshold = 0.8 * total_days
+                    threshold = coverage_threshold * total_days
                     if num_records > threshold:
                         print(f"Skipping {station_id}: {num_records}/{total_days} records in range")
                         continue
